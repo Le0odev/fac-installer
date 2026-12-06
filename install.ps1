@@ -15,7 +15,7 @@ Write-Host "==================================================================" 
 
 if ($env:FAC_TOKEN) {
   Write-Host "[Auth] Autenticando automaticamente no Registry (ghcr.io)..." -ForegroundColor Yellow
-  $env:FAC_TOKEN | docker login ghcr.io -u $GhcrUser --password-stdin *> $null
+  docker login ghcr.io -u $GhcrUser -p $env:FAC_TOKEN *> $null
   if ($LASTEXITCODE -eq 0) {
     Write-Host "  [OK] Autenticacao concluida." -ForegroundColor Green
   }
